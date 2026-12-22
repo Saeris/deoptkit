@@ -30,11 +30,9 @@ export const openLog = async (
   const deadline = Date.now() + waitMs;
   for (let delay = 25; ; delay = Math.min(delay * 2, 1000)) {
     try {
-      // oxlint-disable-next-line no-await-in-loop -- retry with backoff: each attempt follows the last
       return await open(path, "r");
     } catch (error) {
       if (!isBusy(error) || Date.now() + delay > deadline) throw error;
-      // oxlint-disable-next-line no-await-in-loop -- the backoff pause between attempts
       await new Promise((resolve) => {
         setTimeout(resolve, delay);
       });

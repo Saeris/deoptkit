@@ -138,7 +138,7 @@ code-deopt,667958,256,0x2b65f304140,-1,576,deopt-eager,<file:///C:/GitHub/@saeri
 code-deopt,668012,1280,0x2b65f304240,0,576,deopt-eager,<file:///C:/GitHub/@saeris/deopt-mcp/fixtures/workloads/deopt-loop.js:10:14> inlined at <file:///C:/GitHub/@saeris/deopt-mcp/fixtures/workloads/deopt-loop.js:16:12>,wrong map
 ```
 
-Conventions to match: arrow-function `const` exports, no classes except where state demands it, handler arity guarded with `?? ""` (lines are typed `Array<string | undefined>` because real logs contain truncated lines, see `src/parser/logReader.ts:5-10`). Tests live in `__tests__/*.spec.ts` beside the code, generate real V8 logs with `generateWorkloadLog` from `src/parser/__tests__/helpers.ts`, and carry a comment explaining why the behavior matters (CLAUDE.md Rule 8). Markdown and comments are soft-wrapped, never hard-wrapped.
+Conventions to match: arrow-function `const` exports, no classes except where state demands it, handler arity guarded with `?? ""` (lines are typed `Array<string | undefined>` because real logs contain truncated lines, see `src/parser/logReader.ts:5-10`). Tests live in `__tests__/*.spec.ts` beside the code, generate real V8 logs with `generateWorkloadLog` from `src/parser/__tests__/helpers.ts`, and carry a comment explaining why the behavior matters. Markdown and comments are soft-wrapped, never hard-wrapped.
 
 ## Commands you will need
 

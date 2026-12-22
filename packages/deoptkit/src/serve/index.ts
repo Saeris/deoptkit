@@ -94,7 +94,6 @@ export const driveServer = async (
   };
 
   try {
-    // oxlint-disable-next-line no-await-in-loop -- requests run one at a time so log attribution stays clean
     for (let index = 0; index < warmups; index++) await hit(index);
     if (failed >= warmups && warmups > 0) {
       throw new Error(
@@ -103,7 +102,6 @@ export const driveServer = async (
     }
     failed = 0;
     const startMark = mark(`${label}_start`);
-    // oxlint-disable-next-line no-await-in-loop -- requests run one at a time so log attribution stays clean
     for (let index = 0; index < iterations; index++) await hit(index);
     const endMark = mark(`${label}_end`);
     return { label, startMark, endMark, requests: iterations, failed };
