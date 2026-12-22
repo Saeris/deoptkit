@@ -69,7 +69,7 @@ Conventions: relative imports within `src`; errors that should not abort a run a
 
 **Out of scope**:
 
-- `src/cli/ci.ts` — do not refactor it to share code; a small duplication of the "findings with original positions" mapping is acceptable here (CLAUDE.md Rule 2). If you find yourself needing more than ten shared lines, STOP and propose a shared helper instead.
+- `src/cli/ci.ts` — do not refactor it to share code; a small duplication of the "findings with original positions" mapping is acceptable here. If you find yourself needing more than ten shared lines, STOP and propose a shared helper instead.
 - `src/lsp/**` — the schema already accepts the payload.
 - The manifest format — unchanged; `load_manifest` depends on it.
 
