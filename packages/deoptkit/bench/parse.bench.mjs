@@ -29,7 +29,6 @@ mark("parse_log_start");
 for (let iteration = 0; iteration < ITERATIONS; iteration++) {
   // Sequential on purpose: one parse per iteration, so the window measures the parser
   // and not the scheduler.
-  // oxlint-disable-next-line no-await-in-loop
   const model = await parseLog(logfile);
   sink += computeFindings(model).length + model.ics.length;
 }

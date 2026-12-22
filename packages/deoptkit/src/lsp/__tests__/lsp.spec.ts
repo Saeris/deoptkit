@@ -148,7 +148,6 @@ describe("parseLspArgs", () => {
 
 const waitFor = async (predicate: () => boolean): Promise<void> => {
   for (let tries = 0; tries < 100 && !predicate(); tries++) {
-    // oxlint-disable-next-line no-await-in-loop -- polling: each check must follow the last pause
     await new Promise((resolve) => {
       setTimeout(resolve, 50);
     });
@@ -276,7 +275,6 @@ describe("runLsp end-to-end over in-process streams", () => {
     input.write(frame({ id: 1, method: "initialize", params: {} }));
     input.write(frame({ method: "initialized", params: {} }));
     for (let tries = 0; tries < 100 && stale.length === 0; tries++) {
-      // oxlint-disable-next-line no-await-in-loop -- polling: each check must follow the last pause
       await new Promise((resolve) => {
         setTimeout(resolve, 50);
       });

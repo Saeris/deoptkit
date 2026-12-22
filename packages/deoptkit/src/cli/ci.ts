@@ -223,7 +223,6 @@ const analyzeManifest = async (
   const findings: LocatedFinding[] = [];
   for (const logfile of parsed.output.logfiles) {
     try {
-      // oxlint-disable-next-line no-await-in-loop -- one log at a time: a parsed model is tens of MB
       findings.push(...(await analyzeLog(logfile)));
     } catch (error) {
       return { error: `cannot analyze ${logfile}: ${messageOf(error)}` };
@@ -271,7 +270,6 @@ export const runCi = async (args: string[]): Promise<number> => {
   // Sources are gated one after another: each script is profiled in its own process
   // (concurrent runs would skew each other's ticks), the report reads in argument
   // order, and the first source that cannot be analyzed stops the run.
-  /* oxlint-disable no-await-in-loop -- sequential by design, see above */
   for (const { script, analyze } of sources) {
     const findings = await analyze();
     if ("error" in findings) {

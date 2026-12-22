@@ -152,7 +152,6 @@ const waitForWriters = async (logfiles: string[]): Promise<number[]> => {
   for (;;) {
     running = running.filter(isRunning);
     if (running.length === 0 || Date.now() >= deadline) return running;
-    // oxlint-disable-next-line no-await-in-loop -- polling: each check must follow the last pause
     await new Promise((resolve) => {
       setTimeout(resolve, 25);
     });
@@ -263,11 +262,9 @@ export const teardown = async (): Promise<void> => {
   const findings: DeoptKitFindingsFile["findings"] = [];
   for (const logfile of manifest.logfiles) {
     try {
-      // oxlint-disable-next-line no-await-in-loop -- one log at a time bounds memory (see above)
       const model = await parseLog(logfile);
       // Replaces any sidecar an earlier run left under a reused pid, too.
       const sourceMaps = sourceMapsFor(model, vitestProject);
-      // oxlint-disable-next-line no-await-in-loop -- written per log as it is analyzed
       await writeSourceMapSidecar(logfile, sourceMaps);
       const resolver = new SourceMapResolver({ ...model, sourceMaps });
       for (const found of computeFindings(model)) {

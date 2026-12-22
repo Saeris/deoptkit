@@ -249,7 +249,6 @@ describe("deoptKit vitest preset", () => {
       ]);
       const log = join(dir, `v8-${String(worker.pid)}.log`);
       while (!existsSync(log)) {
-        // oxlint-disable-next-line no-await-in-loop -- polling: each check must follow the last pause
         await new Promise((resolve) => {
           setTimeout(resolve, 10);
         });
@@ -275,7 +274,6 @@ describe("deoptKit vitest preset", () => {
       deoptKit({ outDir: dir });
       setup({ config: { coverage: { enabled: false }, isolate: false } });
       while (!existsSync(join(dir, `v8-${String(worker.pid)}.log`))) {
-        // oxlint-disable-next-line no-await-in-loop -- polling: each check must follow the last pause
         await new Promise((resolve) => {
           setTimeout(resolve, 10);
         });
